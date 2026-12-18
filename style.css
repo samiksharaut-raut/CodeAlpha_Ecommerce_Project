@@ -1,0 +1,138 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #2874f0;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    font-size: 16px;
+}
+
+nav {
+    background-color: #222;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #2874f0;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+.product {
+    background-color: white;
+    padding: 25px;
+    width: 230px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+}
+
+.product button,
+#cart button {
+    background-color: #2874f0;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product button:hover,
+#cart button:hover {
+    background-color: #1558c0;
+}
+
+#cart {
+    background-color: white;
+    text-align: center;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+footer p {
+    font-size: 14px;
+}
+.product img {
+    width: 200px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+#cart-items {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#cart h3 {
+    color: #2874f0;
+}
+#product-details {
+    background-color: white;
+    text-align: center;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#product-details img {
+    width: 200px;
+    height: 150px;
+    object-fit: contain;
+}
+
+#product-details button {
+    background-color: #2874f0;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

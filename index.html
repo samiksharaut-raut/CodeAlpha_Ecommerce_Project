@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Commerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>My E-Commerce Store</h1>
+    <p>Welcome to our online shopping store!</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#products">Products</a>
+    <a href="#cart">Cart</a>
+    <a href="#login">Login</a>
+<a href="#register">Register</a>
+</nav>
+
+<main>
+    <h2>Our Products</h2>
+
+    <section class="products" id="products">
+
+        <div class="product">
+            <img src="https://placehold.co/200x150?text=Smartphone" alt="Smartphone">
+            <h3>Smartphone</h3>
+            <p>Price: ₹15,000</p>
+            <button onclick="showMessage(15000, 'Smartphone')">Add to Cart</button>
+            <button onclick="viewDetails('Smartphone', 15000, 'Latest Smartphone')">View Details</button>
+        </div>
+
+        <div class="product">
+            <img src="https://placehold.co/200x150?text=Laptop" alt="Laptop">
+            <h3>Laptop</h3>
+            <p>Price: ₹45,000</p>
+            <button onclick="showMessage(45000, 'Laptop')">Add to Cart</button>
+            <button onclick="viewDetails('Laptop', 45000, 'High Performance Laptop')">View Details</button>
+        </div>
+
+        <div class="product">
+            <img src="https://placehold.co/200x150?text=Headphones" alt="Headphones">
+            <h3>Headphones</h3>
+            <p>Price: ₹2,000</p>
+            <button onclick="showMessage(2000, 'Headphones')">Add to Cart</button>
+            <button onclick="viewDetails('Headphones', 2000, 'Wireless Headphones')">View Details</button>
+        </div>
+
+    </section>
+    <section id="product-details" style="display:none;">
+    <h2>Product Details</h2>
+    <img id="detail-image" src="" alt="Product Image" width="200">
+    <h3 id="detail-name"></h3>
+    <p id="detail-price"></p>
+    <p id="detail-description"></p>
+    <button onclick="closeDetails()">Close</button>
+</section>
+<section id="register">
+    <h2>User Registration</h2>
+
+    <form onsubmit="registerUser(event)">
+        <input type="text" id="reg-name" placeholder="Enter Name" required>
+        <br><br>
+
+        <input type="email" id="reg-email" placeholder="Enter Email" required>
+        <br><br>
+
+        <input type="password" id="reg-password" placeholder="Enter Password" required>
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+<section id="login">
+    <h2>User Login</h2>
+
+    <form onsubmit="loginUser(event)">
+        <input type="email" id="login-email" placeholder="Enter Email" required>
+        <br><br>
+
+        <input type="password" id="login-password" placeholder="Enter Password" required>
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+    <section id="cart">
+        <h2>Shopping Cart: <span id="cart-count">0</span></h2>
+        <h3>Total Amount: ₹<span id="total-price">0</span></h3>
+        <div id="cart-items"></div>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button onclick="placeOrder()">Place Order</button>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 My E-Commerce Store</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
