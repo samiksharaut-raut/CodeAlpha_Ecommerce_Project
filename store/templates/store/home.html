@@ -11,13 +11,12 @@
 <body>
 
 {% if messages %}
-    <div class="messages">
-        {% for message in messages %}
-            <p class="{{ message.tags }}">{{ message }}</p>
-        {% endfor %}
-    </div>
+<div class="messages">
+    {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+</div>
 {% endif %}
-
 
 <header>
     <h1>My E-Commerce Store</h1>
@@ -28,8 +27,16 @@
     <a href="#">Home</a>
     <a href="#products">Products</a>
     <a href="#cart">Cart</a>
-    <a href="#login">Login</a>
-    <a href="#register">Register</a>
+
+    {% if user.is_authenticated %}
+        <span style="color:white; margin:0 12px;">
+            Welcome, {{ user.first_name|default:user.username }}
+        </span>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        <a href="#login">Login</a>
+        <a href="#register">Register</a>
+    {% endif %}
 </nav>
 
 <main>
@@ -40,6 +47,17 @@
         {% for product in products %}
         <div class="product">
 
+            {% if product.name == "Smartphone" %}
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" alt="Smartphone">
+
+            {% elif product.name == "Laptop" %}
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400" alt="Laptop">
+
+            {% elif product.name == "Headphones" %}
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+
+            {% endif %}
+
             <h3>{{ product.name }}</h3>
 
             <p>Price: ₹{{ product.price }}</p>
@@ -47,16 +65,16 @@
             <p>{{ product.description }}</p>
 
             <button
-    data-id="{{ product.id }}"
-    data-price="{{ product.price }}"
-    data-name="{{ product.name }}"
-    onclick="showMessage(this.dataset.id, this.dataset.price, this.dataset.name)">
-    Add to Cart
-</button>
+                data-id="{{ product.id }}"
+                data-price="{{ product.price }}"
+                data-name="{{ product.name }}"
+                onclick="showMessage(this)">
+                Add to Cart
+            </button>
 
-<button onclick="viewDetails('{{ product.name|escapejs }}', '{{ product.price }}', '{{ product.description|escapejs }}')">
-    View Details
-</button>
+            <button onclick="viewDetails('{{ product.name|escapejs }}', '{{ product.price }}', '{{ product.description|escapejs }}')">
+                View Details
+            </button>
 
         </div>
         {% empty %}
@@ -65,74 +83,72 @@
 
     </section>
 
-    
-<section id="register">
-    <h2>User Registration</h2>
+    <section id="register">
+        <h2>User Registration</h2>
 
-    <form method="POST" action="{% url 'register' %}">
-        {% csrf_token %}
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
 
-        <input type="text" name="name" placeholder="Enter Name" required>
-        <br><br>
+            <input type="text" name="name" placeholder="Enter Name" required>
+            <br><br>
 
-        <input type="email" name="email" placeholder="Enter Email" required>
-        <br><br>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <br><br>
 
-        <input type="password" name="password" placeholder="Enter Password" required>
-        <br><br>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <br><br>
 
-        <button type="submit">Register</button>
-    </form>
-</section>
+            <button type="submit">Register</button>
+        </form>
+    </section>
 
+    <section id="login">
+        <h2>User Login</h2>
 
-   
-<section id="login">
-    <h2>User Login</h2>
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
 
-    <form method="POST" action="{% url 'login' %}">
-        {% csrf_token %}
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <br><br>
 
-        <input type="email" name="email" placeholder="Enter Email" required>
-        <br><br>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <br><br>
 
-        <input type="password" name="password" placeholder="Enter Password" required>
-        <br><br>
+            <button type="submit">Login</button>
+        </form>
+    </section>
 
-        <button type="submit">Login</button>
-    </form>
-</section>
+    <section id="cart">
+        <h2>Shopping Cart: <span id="cart-count">0</span></h2>
 
+        <h3>Total Amount: ₹<span id="total-price">0</span></h3>
 
-   
-<section id="cart">
-    <h2>Shopping Cart: <span id="cart-count">0</span></h2>
-    <h3>Total Amount: ₹<span id="total-price">0</span></h3>
+        <div id="cart-items"></div>
 
-    <div id="cart-items"></div>
+        <button onclick="clearCart()">Clear Cart</button>
 
-    <button onclick="clearCart()">Clear Cart</button>
+        <form method="POST" action="{% url 'place_order' %}" onsubmit="return prepareOrder()">
+            {% csrf_token %}
+            <input type="hidden" name="cart" id="order-cart">
+            <button type="submit">Place Order</button>
+        </form>
+    </section>
 
-    <form method="POST" action="{% url 'place_order' %}" onsubmit="return prepareOrder()">
-        {% csrf_token %}
-        <input type="hidden" name="cart" id="order-cart">
-        <button type="submit">Place Order</button>
-    </form>
-</section>
+</main>
 
-    </main>
-    <div id="product-details" style="display:none; padding:20px; border:1px solid #ccc; margin:20px;">
+<div id="product-details" style="display:none; padding:20px; border:1px solid #ccc; margin:20px;">
     <h2>Product Details</h2>
     <h3 id="detail-name"></h3>
     <p id="detail-price"></p>
     <p id="detail-description"></p>
+    <button onclick="closeDetails()">Close Details</button>
 </div>
+
 <footer>
     <p>© 2026 My E-Commerce Store</p>
 </footer>
 
 <script src="{% static 'store/script.js' %}"></script>
-
 
 </body>
 </html>

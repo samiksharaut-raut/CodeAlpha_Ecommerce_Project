@@ -2,11 +2,20 @@
 let cart = [];
 let totalPrice = 0;
 
-function showMessage(id, price, name) {
+function showMessage(button) {
+    let id = button.dataset.id;
+    let price = parseFloat(button.dataset.price);
+    let name = button.dataset.name;
+
+    if (!id || !name || isNaN(price)) {
+        alert("Product information is missing!");
+        return;
+    }
+
     cart.push({
-        product_id: id,
+        product_id: Number(id),
         name: name,
-       price: parseFloat(price),
+        price: price,
         quantity: 1
     });
 
@@ -19,21 +28,22 @@ function updateCart() {
 
     document.getElementById("cart-count").innerText = cart.length;
 
-    cart.forEach(function(item) {
-        totalPrice += item.price * item.quantity;
-    });
-
-    document.getElementById("total-price").innerText = totalPrice;
-
     let cartItems = document.getElementById("cart-items");
     cartItems.innerHTML = "";
 
     cart.forEach(function(item, index) {
+        totalPrice += item.price * item.quantity;
+
         cartItems.innerHTML += `
-            <p>${item.name} - ₹${item.price}
-            <button onclick="removeItem(${index})">Remove</button></p>
+            <p>
+                ${item.name} - ₹${item.price.toFixed(2)}
+                <button onclick="removeItem(${index})">Remove</button>
+            </p>
         `;
     });
+
+    document.getElementById("total-price").innerText =
+        totalPrice.toFixed(2);
 }
 
 function removeItem(index) {
